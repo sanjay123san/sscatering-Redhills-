@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SS Catering Redhills | Order via WhatsApp</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root { --gold: #D4AF37; --dark: #1a1a1a; --white: #ffffff; }
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; background-color: #f4f4f4; color: var(--dark); }
+
+        header {
+            height: 50vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1555244162-803834f70033?q=80&w=2070') center/cover;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--white); text-align: center;
+        }
+
+        h1 { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 10px; }
+        .tagline { color: var(--gold); font-size: 1.1rem; letter-spacing: 1px; }
+
+        .contact-nav {
+            background: var(--dark); padding: 15px 0; display: flex; justify-content: center; gap: 25px; position: sticky; top: 0; z-index: 1000;
+        }
+        .contact-nav a { color: var(--white); text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 8px; transition: 0.3s; }
+        .contact-nav a:hover { color: var(--gold); }
+
+        .container { max-width: 700px; margin: 40px auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+        h2 { font-family: 'Playfair Display', serif; text-align: center; margin-bottom: 25px; border-bottom: 2px solid var(--gold); padding-bottom: 10px; }
+
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 0.9rem; }
+        input, select, textarea { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-family: inherit; }
+
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+
+        .whatsapp-btn {
+            background: #25D366; color: white; border: none; padding: 15px; font-size: 1.1rem; font-weight: bold;
+            cursor: pointer; width: 100%; border-radius: 6px; display: flex; justify-content: center; align-items: center; gap: 10px; transition: 0.3s;
+        }
+        .whatsapp-btn:hover { background: #128C7E; transform: translateY(-2px); }
+
+        footer { text-align: center; padding: 30px; background: var(--dark); color: white; margin-top: 40px; }
+        .insta-link { color: var(--gold); font-size: 1.5rem; text-decoration: none; }
+
+        @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 2rem; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>SS Catering</h1>
+        <p class="tagline">Redhills Premium Event Catering</p>
+    </header>
+
+    <nav class="contact-nav">
+        <a href="tel:9444251444"><i class="fas fa-phone"></i> Call Now</a>
+        <a href="https://www.instagram.com/saravanan_redhills?igsh=NnRjZTdkZ3FneGNt" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+    </nav>
+
+    <div class="container">
+        <h2>Quick Inquiry Form</h2>
+        <form id="cateringForm">
+            <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" id="name" placeholder="Enter your name" required>
+            </div>
+
+            <div class="grid">
+                <div class="form-group">
+                    <label>Quantity (Plates)</label>
+                    <input type="number" id="quantity" placeholder="e.g. 100" required>
+                </div>
+                <div class="form-group">
+                    <label>Food Quality</label>
+                    <select id="quality">
+                        <option value="Premium Gold">Premium Gold</option>
+                        <option value="Standard Deluxe">Standard Deluxe</option>
+                        <option value="Economy Pack">Economy Pack</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Menu Details / Message</label>
+                <textarea id="message" rows="3" placeholder="Tell us about the dishes you want..."></textarea>
+            </div>
+
+            <button type="button" class="whatsapp-btn" onclick="sendToWhatsApp()">
+                <i class="fab fa-whatsapp"></i> Send Inquiry to WhatsApp
+            </button>
+        </form>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 SS Catering Redhills</p>
+        <a href="https://www.instagram.com/saravanan_redhills?igsh=NnRjZTdkZ3FneGNt" class="insta-link"><i class="fab fa-instagram"></i></a>
+    </footer>
+
+    <script>
+        function sendToWhatsApp() {
+            const name = document.getElementById('name').value;
+            const quantity = document.getElementById('quantity').value;
+            const quality = document.getElementById('quality').value;
+            const message = document.getElementById('message').value;
+            
+            // Your WhatsApp Number
+            const phoneNumber = "919444251444"; 
+
+            if(name === "" || quantity === "") {
+                alert("Please fill in your name and quantity.");
+                return;
+            }
+
+            // WhatsApp Message Formatting
+            const text = `*New Inquiry for SS Catering*%0A%0A` +
+                         `*Name:* ${name}%0A` +
+                         `*Quantity:* ${quantity} plates%0A` +
+                         `*Quality Selection:* ${quality}%0A` +
+                         `*Details:* ${message}`;
+
+            const url = `https://wa.me/${phoneNumber}?text=${text}`;
+            window.open(url, '_blank').focus();
+        }
+    </script>
+
+</body>
+</html>
